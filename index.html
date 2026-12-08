@@ -28,13 +28,13 @@
 
       <main id="top">
         <section class="hero" aria-labelledby="hero-heading">
-          <div class="hero-topline"><span>Haitham Yasser Al Maamari</span><span>Muscat, Oman</span></div>
+          <div class="hero-topline"><span>Haitham Yasser Al Maamari</span><span>Muscat, Oman / Open to relocating to Europe or the UK</span></div>
           <div class="hero-main">
             <figure class="hero-portrait">
               <img src="personal-picture.jpg" alt="Haitham Al Maamari speaking at an Omantel event" width="1280" height="720" />
             </figure>
             <div class="hero-intro">
-              <p class="eyebrow">Agentic AI / LLM systems / rapid prototyping</p>
+              <p class="eyebrow">LLM agents / RAG and integrations / Arabic &amp; English</p>
               <h1 id="hero-heading">Ideas in. Working AI solution out.</h1>
               <a class="text-link" href="#work">Explore selected work <span aria-hidden="true">&#8594;</span></a>
             </div>
@@ -62,17 +62,17 @@
             <article class="enterprise-case">
               <p class="project-eyebrow">Database operations / LLM diagnostics</p>
               <h3>Oracle RCA Assistant</h3>
-              <p>A FastAPI and Claude tool for the DBA team. It reads AWR reports, alert logs and trace files, masks sensitive identifiers before anything reaches the model, and returns a root-cause report with IF/THEN diagnostic commands, an evidence timeline and a follow-up agent for questions.</p>
+              <p>A FastAPI and Claude tool for the DBA team. It reads AWR reports, alert logs and trace files, masks sensitive identifiers before anything reaches the model, and returns a root-cause report with ranked probable causes, IF/THEN diagnostic commands, an evidence timeline and a follow-up agent for questions. Every analysed case goes into a knowledge base, so similar past incidents come back as hints. Used by the 5-person DBA team, it cuts a first-pass diagnosis from an estimated 1 to 2 hours of manual log reading to a few minutes. It is live in staging, where it runs health checks and raises tickets on its own; auto-healing is built but kept off until it is proven safe to run 24/7.</p>
             </article>
             <article class="enterprise-case">
               <p class="project-eyebrow">Service desk / bilingual retrieval</p>
               <h3>OSM Wiz</h3>
-              <p>A pop-up assistant on Omantel's ticketing system that lists a group's open tickets and retrieves the matching knowledge-base documents in Arabic and English. Built as a light read-only overlay so it survives a future platform upgrade.</p>
+              <p>A pop-up assistant on Omantel's ticketing system that lists a group's open tickets and retrieves the matching knowledge-base documents in Arabic and English. Built as a light read-only overlay so it survives a future platform upgrade, deployed to OpenShift staging through GitLab CI, with access roles built on Active Directory groups and Claude Haiku with a Sonnet fallback to keep cost down. Demoed live at the AI Impact Lab showcase in November 2026 and handed over to the team.</p>
             </article>
             <article class="enterprise-case">
               <p class="project-eyebrow">Business intelligence / prototype agent</p>
               <h3>AI-to-BI Automation</h3>
-              <p>A prototype agent that learns the BI team's conventions from existing Power BI dashboard scripts to automate data ingestion, data reading and dashboard generation.</p>
+              <p>A prototype agent that learns the BI team's conventions from existing Power BI dashboard scripts to automate data ingestion, data reading and dashboard generation from plain-language requests. Won an internal award.</p>
             </article>
           </div>
         </section>
@@ -94,8 +94,20 @@
         </article>
 
 
+        <section class="confidential-work section-rule" aria-labelledby="freelance-heading">
+          <p class="section-kicker">03 / Freelance</p>
+          <div>
+            <h2 id="freelance-heading">Two tools for Horizons Capital Markets.</h2>
+            <article class="enterprise-case">
+              <p class="project-eyebrow">Freelance / Nov 2026</p>
+              <h3>WhatsApp assistant and daily markets report</h3>
+              <p>A bilingual WhatsApp assistant that answers clients from the firm's FAQ and hands everything else to staff, and a generator that collects Omani, GCC and global market data and produces the firm's daily markets PDF for approval. The assistant was built ready to launch and the report generator was set up for daily use.</p>
+            </article>
+          </div>
+        </section>
+
         <section class="practice section-rule" aria-labelledby="indie-heading">
-          <p class="section-kicker">03 / Independent builds</p>
+          <p class="section-kicker">04 / Independent builds</p>
           <div>
             <h2 id="indie-heading">Built in the open.</h2>
             <div class="practice-grid build-grid">
@@ -107,30 +119,32 @@
         </section>
 
         <section class="practice section-rule" id="practice" aria-labelledby="practice-heading">
-          <p class="section-kicker">04 / Practice</p>
+          <p class="section-kicker">05 / Practice</p>
           <div>
             <h2 id="practice-heading">A broad toolkit, held together by method.</h2>
             <div class="practice-grid">
-              <article><span>01</span><h3>AI engineering</h3><p>Agentic workflows, tool use and MCP, RAG and document retrieval, output validation, sensitive-data masking, prompt engineering, and voice agents.</p></article>
+              <article><span>01</span><h3>AI engineering</h3><p>Agentic workflows, tool use and MCP, RAG and multilingual document retrieval, output validation, sensitive-data masking, prompt engineering, and voice agents.</p></article>
               <article><span>02</span><h3>Models and frameworks</h3><p>Anthropic Claude API, open-weight and locally hosted LLMs, LangChain, LangGraph, and Pipecat.</p></article>
-              <article><span>03</span><h3>Backend and delivery</h3><p>Python, FastAPI, TypeScript, Docker, Cloudflare Workers, GitHub Actions, pytest, and Vitest.</p></article>
+              <article><span>03</span><h3>Backend and delivery</h3><p>Python, FastAPI, TypeScript, Docker, OpenShift, GitLab CI, Cloudflare Workers, GitHub Actions, pytest, and Vitest.</p></article>
               <article><span>04</span><h3>Data and automation</h3><p>SQL, Greenplum, Power BI, data warehouse migration, and n8n.</p></article>
             </div>
           </div>
         </section>
 
         <section class="profile section-rule" id="profile" aria-labelledby="profile-heading">
-          <p class="section-kicker">05 / Profile</p>
+          <p class="section-kicker">06 / Profile</p>
           <div class="profile-content">
             <h2 id="profile-heading">A career built through changing contexts.</h2>
             <ol class="timeline">
+              <li><span>Nov 2026</span><div><h3>Freelance AI Engineer</h3><p>Horizons Capital Markets</p></div></li>
               <li><span>Sep 2026 - now</span><div><h3>Agentic AI Engineer</h3><p>Omantel, AI Lab</p></div></li>
               <li><span>2025 - 2026</span><div><h3>Assistant Specialist</h3><p>Omantel, Data Analytics &amp; AI Platforms</p></div></li>
               <li><span>2024 - 2025</span><div><h3>Gen Z Trainee</h3><p>Omantel, Data Science &amp; Machine Learning Programme with Codeline</p></div></li>
-              <li><span>2022 - 2024</span><div><h3>Intern</h3><p>Jarzez Trading LLC, operations and project coordination</p></div></li>
-              <li><span>2017 - 2022</span><div><h3>BSc Computer Science</h3><p>University of Reading, United Kingdom</p></div></li>
+              <li><span>2022 - 2024</span><div><h3>IT Intern</h3><p>Jarzez Trading LLC</p></div></li>
+              <li><span>2017 - 2021</span><div><h3>BSc Computer Science</h3><p>University of Reading, United Kingdom</p></div></li>
             </ol>
-            <p class="profile-languages"><span>Languages</span> Arabic (Native) / English (Fluent)</p>
+            <p class="profile-languages"><span>Languages</span> Arabic (Native) / English (C2)</p>
+            <p class="profile-languages"><span>Assessment</span> Mercer AGILE (2026), top 7% in critical reasoning</p>
           </div>
         </section>
       </main>
