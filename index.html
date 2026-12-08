@@ -62,17 +62,17 @@
             <article class="enterprise-case">
               <p class="project-eyebrow">Database operations / LLM diagnostics</p>
               <h3>Oracle RCA Assistant</h3>
-              <p>A FastAPI and Claude tool for the DBA team. It reads AWR reports, alert logs and trace files, masks sensitive identifiers before anything reaches the model, and returns a root-cause report with ranked probable causes, IF/THEN diagnostic commands, an evidence timeline and a follow-up agent for questions. Every analysed case goes into a knowledge base, so similar past incidents come back as hints. Used by the 5-person DBA team, it cuts a first-pass diagnosis from an estimated 1 to 2 hours of manual log reading to a few minutes. It is live in staging, where it runs health checks and raises tickets on its own; auto-healing is built but kept off until it is proven safe to run 24/7.</p>
+              <p>A FastAPI and Claude tool for the 5-person DBA team. It reads AWR reports, alert logs and trace files, masks sensitive identifiers before anything reaches the model, and returns a root-cause report with ranked causes and IF/THEN diagnostic commands. It cuts a first-pass diagnosis from an estimated 1 to 2 hours to a few minutes, and runs live in staging, where it does health checks and raises tickets on its own.</p>
             </article>
             <article class="enterprise-case">
               <p class="project-eyebrow">Service desk / bilingual retrieval</p>
               <h3>OSM Wiz</h3>
-              <p>A pop-up assistant on Omantel's ticketing system that lists a group's open tickets and retrieves the matching knowledge-base documents in Arabic and English. Built as a light read-only overlay so it survives a future platform upgrade, deployed to OpenShift staging through GitLab CI, with access roles built on Active Directory groups and Claude Haiku with a Sonnet fallback to keep cost down. Demoed live at the AI Impact Lab showcase in November 2026 and handed over to the team.</p>
+              <p>A pop-up assistant on Omantel's ticketing system that lists a group's open tickets and retrieves the matching knowledge-base documents in Arabic and English. Deployed to OpenShift staging through GitLab CI, with Active Directory access roles and Claude Haiku with a Sonnet fallback to keep cost down. Demoed live at the AI Impact Lab showcase in November 2026 and handed over to the team.</p>
             </article>
             <article class="enterprise-case">
               <p class="project-eyebrow">Business intelligence / prototype agent</p>
               <h3>AI-to-BI Automation</h3>
-              <p>A prototype agent that learns the BI team's conventions from existing Power BI dashboard scripts to automate data ingestion, data reading and dashboard generation from plain-language requests. Won an internal award.</p>
+              <p>A prototype agent that learns the BI team's conventions from their existing Power BI dashboard scripts, then turns plain-language requests into data ingestion, data reading and dashboards that follow those same conventions, so new reports match the team's style without being built by hand. The prototype won an internal award.</p>
             </article>
           </div>
         </section>
