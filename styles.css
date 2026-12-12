@@ -200,8 +200,11 @@ footer p { max-width: 300px; margin: 0.8rem 0 0; color: var(--muted); font-size:
 /* Section bands: below the hero, sections alternate beige and deep green.
    Cards contrast with their band: green cards on beige, light cards on green. */
 .band { margin-left: -5vw; margin-right: -5vw; padding-left: 5vw; padding-right: 5vw; border-top: 0; }
-.band-beige { background: #e4ded0; }
-.band-green { color: var(--paper); background: var(--deep); }
+.band-beige { background: #e4ded0; box-shadow: 0 0 0 100vmax #e4ded0; clip-path: inset(0 -100vmax); }
+.band-green { color: var(--paper); background: var(--deep); box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(0 -100vmax); }
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+.site-shell { overflow: visible; }
 .band-green .section-kicker { color: var(--acid); }
 .band-green h2 { color: var(--paper); }
 .band-green div > p { color: #dfe6df; }
