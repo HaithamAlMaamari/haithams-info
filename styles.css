@@ -197,16 +197,36 @@ footer p { max-width: 300px; margin: 0.8rem 0 0; color: var(--muted); font-size:
 .practice-grid .build-feature p { max-width: 460px; }
 @media (max-width: 850px) { .practice-grid .build-feature { grid-template-columns: 1fr; gap: 1.2rem; } }
 
-/* Project cards: one style everywhere. Deep green card, lime label, cream text, orange accent. */
+/* Section bands: below the hero, sections alternate beige and deep green.
+   Cards contrast with their band: green cards on beige, light cards on green. */
+.band { margin-left: -5vw; margin-right: -5vw; padding-left: 5vw; padding-right: 5vw; border-top: 0; }
+.band-beige { background: #e4ded0; }
+.band-green { color: var(--paper); background: var(--deep); }
+.band-green .section-kicker { color: var(--acid); }
+.band-green h2 { color: var(--paper); }
+.band-green div > p { color: #dfe6df; }
 .enterprise-case { max-width: none; }
-.enterprise-case, .practice-grid.build-grid article { color: var(--paper); background: var(--deep); border-left: 4px solid var(--clay); }
-.enterprise-case .project-eyebrow, .practice-grid.build-grid span { color: var(--acid); }
-.enterprise-case h3, .practice-grid.build-grid h3 { color: var(--paper); font: 1.75rem/1.05 var(--serif); letter-spacing: -0.02em; }
-.enterprise-case p:last-child, .practice-grid.build-grid p { color: #ced8d0; }
 .practice-grid.build-grid { gap: 1rem; border: 0; }
-.practice-grid.build-grid article { padding: 1.5rem; border-top: 0; border-right: 0; border-bottom: 0; }
+.practice-grid.build-grid article { padding: 1.5rem; border-top: 0; border-right: 0; border-bottom: 0; border-left: 4px solid var(--clay); }
+.enterprise-case h3, .practice-grid.build-grid h3 { font: 1.75rem/1.05 var(--serif); letter-spacing: -0.02em; }
 .practice-grid.build-grid h3 { margin: 1rem 0 0.6rem; }
-.practice-grid.build-grid .project-repo { color: var(--paper); }
-.practice-grid.build-grid .project-repo span { color: var(--clay); }
-.build-demo { border-color: rgba(243, 240, 231, 0.36); }
-@media print { .enterprise-case, .practice-grid.build-grid article { color: var(--ink); background: #fff; } .enterprise-case h3, .practice-grid.build-grid h3 { color: var(--ink); } .enterprise-case p:last-child, .practice-grid.build-grid p { color: var(--muted); } }
+
+.band-beige .enterprise-case, .band-beige .build-grid article { color: var(--paper); background: var(--deep); }
+.band-beige .enterprise-case .project-eyebrow, .band-beige .build-grid span { color: var(--acid); }
+.band-beige .enterprise-case h3, .band-beige .build-grid h3 { color: var(--paper); }
+.band-beige .enterprise-case p:last-child, .band-beige .build-grid p { color: #ced8d0; }
+
+.band-green .enterprise-case, .band-green .build-grid article { color: var(--ink); background: var(--paper); }
+.band-green .enterprise-case .project-eyebrow, .band-green .build-grid span { color: var(--clay); }
+.band-green .enterprise-case h3, .band-green .build-grid h3 { color: var(--deep); }
+.band-green .enterprise-case p:last-child, .band-green .build-grid p { color: var(--muted); }
+.band-green .build-grid .project-repo { color: var(--deep); }
+.band-green .build-grid .project-repo span { color: var(--clay); }
+
+.band-green .timeline, .band-green .timeline li { border-color: rgba(243, 240, 231, 0.3); }
+.band-green .timeline li > span { color: var(--acid); }
+.band-green .timeline p, .band-green .profile-languages { color: #ced8d0; }
+.band-beige .practice-grid, .band-beige .practice-grid article { border-color: #c9c1ae; }
+
+@media (max-width: 560px) { .section-rule.band { margin-left: -1.3rem; margin-right: -1.3rem; padding-left: 1.3rem; padding-right: 1.3rem; } }
+@media print { .band-green, .band-beige { color: var(--ink); background: #fff; } .band-green h2 { color: var(--ink); } .band-beige .enterprise-case, .band-beige .build-grid article { color: var(--ink); background: #fff; } .band-beige .enterprise-case h3, .band-beige .build-grid h3 { color: var(--ink); } }
