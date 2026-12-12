@@ -197,15 +197,16 @@ footer p { max-width: 300px; margin: 0.8rem 0 0; color: var(--muted); font-size:
 .practice-grid .build-feature p { max-width: 460px; }
 @media (max-width: 850px) { .practice-grid .build-feature { grid-template-columns: 1fr; gap: 1.2rem; } }
 
-.builds-band { margin-left: -5vw; margin-right: -5vw; padding-left: 5vw; padding-right: 5vw; color: var(--paper); background: var(--deep); border-top: 0; }
-.builds-band .section-kicker { color: var(--acid); }
-.builds-band .practice-grid { border-color: rgba(243, 240, 231, 0.3); }
-.builds-band .practice-grid article { border-color: rgba(243, 240, 231, 0.3); }
-.builds-band .practice-grid span { color: var(--acid); }
-.builds-band .practice-grid p { color: #ced8d0; }
-.builds-band .practice-grid .project-repo { color: var(--paper); }
-.builds-band .practice-grid .project-repo span { color: var(--clay); }
-.builds-band .build-demo { border-color: rgba(243, 240, 231, 0.36); }
-.builds-band .practice-grid article:hover { background: rgba(217, 238, 94, 0.06); }
-@media (max-width: 560px) { .builds-band { margin-left: -1.3rem; margin-right: -1.3rem; padding-left: 1.3rem; padding-right: 1.3rem; } }
-@media print { .builds-band { color: var(--ink); background: #fff; } .builds-band .practice-grid p { color: var(--muted); } .builds-band .practice-grid span, .builds-band .section-kicker { color: var(--clay); } }
+/* Project cards: one style everywhere. Deep green card, lime label, cream text, orange accent. */
+.enterprise-case { max-width: none; }
+.enterprise-case, .practice-grid.build-grid article { color: var(--paper); background: var(--deep); border-left: 4px solid var(--clay); }
+.enterprise-case .project-eyebrow, .practice-grid.build-grid span { color: var(--acid); }
+.enterprise-case h3, .practice-grid.build-grid h3 { color: var(--paper); font: 1.75rem/1.05 var(--serif); letter-spacing: -0.02em; }
+.enterprise-case p:last-child, .practice-grid.build-grid p { color: #ced8d0; }
+.practice-grid.build-grid { gap: 1rem; border: 0; }
+.practice-grid.build-grid article { padding: 1.5rem; border-top: 0; border-right: 0; border-bottom: 0; }
+.practice-grid.build-grid h3 { margin: 1rem 0 0.6rem; }
+.practice-grid.build-grid .project-repo { color: var(--paper); }
+.practice-grid.build-grid .project-repo span { color: var(--clay); }
+.build-demo { border-color: rgba(243, 240, 231, 0.36); }
+@media print { .enterprise-case, .practice-grid.build-grid article { color: var(--ink); background: #fff; } .enterprise-case h3, .practice-grid.build-grid h3 { color: var(--ink); } .enterprise-case p:last-child, .practice-grid.build-grid p { color: var(--muted); } }
