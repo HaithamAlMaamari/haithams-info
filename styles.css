@@ -190,3 +190,9 @@ footer p { max-width: 300px; margin: 0.8rem 0 0; color: var(--muted); font-size:
   .project-footer { border-color: var(--line); }
   .tag-list li { border-color: var(--line); }
 }
+
+.practice-grid .build-feature { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.build-demo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0e1320; border: 1px solid var(--line); }
+.practice-grid .build-feature h3 { margin-top: 1.2rem; }
+.practice-grid .build-feature p { max-width: 460px; }
+@media (max-width: 850px) { .practice-grid .build-feature { grid-template-columns: 1fr; gap: 1.2rem; } }
