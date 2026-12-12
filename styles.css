@@ -35,7 +35,7 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
 .hero-intro { width: 100%; max-width: 640px; justify-self: center; padding: 0.5rem 0; }
 .hero-intro .eyebrow { color: var(--muted); }
-.hero-intro h1 { max-width: 640px; margin: 0 0 2rem; font-size: clamp(2rem, 2.9vw, 3.45rem); font-weight: 700; letter-spacing: -0.055em; line-height: 1.06; }
+.hero-intro h1 { max-width: 640px; margin: 0 0 2rem; font-size: clamp(1.75rem, 2.3vw, 2.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
 .text-link { color: var(--deep); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
 .text-link span { color: var(--clay); }
 .signal-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
@@ -151,7 +151,7 @@ footer p { max-width: 300px; margin: 0.8rem 0 0; color: var(--muted); font-size:
   .hero { min-height: calc(100vh - 68px); }
   .hero-topline { font-size: 0.57rem; }
   .hero-main { margin: 3rem 0; }
-  .hero-intro h1 { font-size: clamp(2.15rem, 8.7vw, 2.85rem); }
+  .hero-intro h1 { font-size: clamp(1.6rem, 6.4vw, 2.1rem); }
   .signal-strip { grid-template-columns: 1fr; }
   .signal-strip > div, .signal-strip > div + div { min-height: 82px; padding: 0.75rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .signal-strip > div:last-child { border-bottom: 0; }
