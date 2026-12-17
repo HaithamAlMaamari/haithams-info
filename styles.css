@@ -197,3 +197,69 @@ video.build-demo { object-fit: cover; }
   nav { display: flex; grid-column: 1 / -1; grid-row: 2; gap: 1.5rem; border-top: 1px solid var(--line); }
   nav a, .header-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ---------- Motion (draft 17 Dec) ----------
+   Everything below only runs when script.js adds .motion to <html>,
+   which it skips for visitors who ask for reduced motion. Without it the page is the static version. */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Sticky header that tightens once you scroll, with the current section marked in the menu. */
+html { scroll-padding-top: 96px; }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); transition: min-height 300ms var(--ease-out); }
+.site-header.is-scrolled { min-height: 62px; }
+@media (max-width: 850px) { html { scroll-padding-top: 120px; } .site-header.is-scrolled { min-height: 52px; } }
+nav a { position: relative; }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--clay); transform: scaleX(0); transform-origin: left; transition: transform 350ms var(--ease-out); }
+nav a:hover::after, nav a.is-active::after { transform: scaleX(1); }
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 30; width: 100%; height: 3px; background: var(--clay); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* Live dot beside "Now" in the hero strip. */
+.live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 0.5rem; border-radius: 50%; background: #3f9b6b; vertical-align: 1px; }
+.motion .live-dot { animation: live-pulse 2.4s ease-out infinite; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(63, 155, 107, 0.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(63, 155, 107, 0); } }
+
+/* Hero entrance: the photo wipes open, the headline rises word by word, then the strip below. */
+.motion .hero-portrait { clip-path: inset(0 100% 0 0); transition: clip-path 1100ms var(--ease-out); }
+.motion .hero-portrait img { transform: scale(1.08); transition: transform 1600ms var(--ease-out); }
+.motion.is-loaded .hero-portrait { clip-path: inset(0 0 0 0); }
+.motion.is-loaded .hero-portrait img { transform: scale(1); }
+.hero-intro h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero-intro h1 .w > span { display: inline-block; }
+.motion .hero-intro h1 .w > span { transform: translateY(105%); transition: transform 800ms var(--ease-out); transition-delay: calc(250ms + var(--i) * 45ms); }
+.motion.is-loaded .hero-intro h1 .w > span { transform: none; }
+.motion .hero-intro .eyebrow, .motion .hero-intro .text-link, .motion .hero-topline, .motion .signal-strip > div { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease, transform 700ms var(--ease-out); }
+.motion.is-loaded .hero-topline { opacity: 1; transform: none; transition-delay: 100ms; }
+.motion.is-loaded .hero-intro .eyebrow { opacity: 1; transform: none; transition-delay: 200ms; }
+.motion.is-loaded .hero-intro .text-link { opacity: 1; transform: none; transition-delay: 1000ms; }
+.motion.is-loaded .signal-strip > div { opacity: 1; transform: none; }
+.motion.is-loaded .signal-strip > div:nth-child(1) { transition-delay: 1100ms; }
+.motion.is-loaded .signal-strip > div:nth-child(2) { transition-delay: 1200ms; }
+.motion.is-loaded .signal-strip > div:nth-child(3) { transition-delay: 1300ms; }
+.text-link span { display: inline-block; transition: transform 300ms var(--ease-out); }
+.text-link:hover span { transform: translateX(5px); }
+
+/* Sections and cards rise into place as they scroll into view, one after another. */
+.motion [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 800ms ease, transform 900ms var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
+.motion [data-reveal].is-in { opacity: 1; transform: none; }
+.motion .section-kicker[data-reveal] { transform: translateX(-16px); }
+.motion .section-kicker[data-reveal].is-in { transform: none; }
+.motion .timeline li[data-reveal] { transform: translateX(-24px); }
+.motion .timeline li[data-reveal].is-in { transform: none; }
+/* Timeline rule draws itself left to right. */
+.motion .timeline li { position: relative; border-bottom-color: transparent; }
+.motion .timeline li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: rgba(243, 240, 231, 0.3); transform: scaleX(0); transform-origin: left; transition: transform 1000ms var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms + 200ms); }
+.motion .timeline li.is-in::after { transform: scaleX(1); }
+
+/* Cards lift on hover, their orange edge widens and the repository arrow nudges. */
+.build-grid article, .enterprise-case, .practice-grid article { transition: transform 400ms var(--ease-out), box-shadow 400ms ease, border-left-width 300ms ease, background-color 300ms ease, opacity 800ms ease; }
+.motion .build-grid article.is-in:hover, .motion .enterprise-case.is-in:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -18px rgba(10, 25, 21, 0.55); border-left-width: 8px; }
+.motion .band-beige .practice-grid article:hover { background-color: #ebe6da; }
+.practice-grid article h3 { transition: transform 400ms var(--ease-out); }
+.motion .practice-grid article:hover h3 { transform: translateX(6px); }
+.project-repo span { display: inline-block; transition: transform 300ms var(--ease-out); }
+.project-repo:hover span { transform: translate(3px, -3px); }
+.footer-talk span { display: inline-block; transition: transform 300ms var(--ease-out); }
+.footer-talk:hover span { transform: translate(3px, -3px); }
+
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+@media print { .scroll-progress { display: none; } .site-header { position: static; } }
