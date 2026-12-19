@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="iSensei: a Windows app that points a second cursor at the control you need and explains it, in English or Arabic. Tested on 564 questions across 5 apps, each asked in English and Arabic." />
+    <title>iSensei | Haitham Al Maamari</title>
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://haithams.info/isensei.html" />
+    <meta property="og:title" content="iSensei | Haitham Al Maamari" />
+    <meta property="og:description" content="A Windows app that points at the control you need and explains it, in English or Arabic. Two models must agree before it points." />
+    <meta property="og:image" content="https://haithams.info/media/isensei-case-poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Case study additions, built on the site's own variables and classes. */
+      .case-intro { padding: 4.5rem 0 4rem; }
+      .case-intro h1 { margin: 0 0 1.25rem; font: 400 clamp(2.8rem, 5.5vw, 5.2rem)/0.95 var(--serif); letter-spacing: -0.03em; color: var(--deep); }
+      .case-intro .eyebrow { color: var(--muted); }
+      .case-intro .lead { max-width: 720px; margin: 0 0 2rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 500; line-height: 1.5; }
+      .case-intro .signal-strip { max-width: 960px; }
+      main h2 { max-width: 900px; margin-bottom: 1.5rem; font: 400 clamp(2rem, 3.6vw, 3.4rem)/1 var(--serif); letter-spacing: -0.03em; }
+      .section-rule > div { min-width: 0; }
+      .narrow { max-width: 760px; }
+      .narrow p, p.narrow { font-size: 1.05rem; }
+      .case-demo { display: block; width: 100%; max-width: 1000px; height: auto; aspect-ratio: 16 / 9; margin-top: 0.5rem; background: #0e1320; border: 1px solid var(--line); }
+      .case-caption { max-width: 760px; margin-top: 0.9rem; color: var(--muted-on-beige); font-size: 0.9rem; }
+      .practice-grid.build-grid.two { grid-template-columns: repeat(2, 1fr); margin-top: 2rem; max-width: 1000px; }
+      .build-grid h3 .num { color: var(--clay); }
+      .band-beige .build-grid h3 .num { color: var(--clay-on-dark); }
+      .stack-note { max-width: 760px; margin-top: 1.75rem; font-size: 0.95rem; }
+      .table-scroll { max-width: 1000px; overflow-x: auto; margin: 2rem 0 1.5rem; }
+      .results-table { width: 100%; border-collapse: collapse; background: var(--deep); color: var(--paper); border-left: 4px solid var(--clay); font-size: 0.95rem; }
+      .results-table th, .results-table td { padding: 0.9rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(243, 240, 231, 0.18); }
+      .results-table th { color: var(--acid); font: 0.72rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+      .results-table td.n, .results-table th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .results-table tr:last-child td { border-bottom: 0; }
+      .results-table { min-width: 640px; }
+      .results-table td:first-child { min-width: 220px; }
+      .practice-grid.build-grid article { min-height: 0; }
+      .case-list { max-width: 760px; margin: 0; padding-left: 1.2rem; font-size: 1.05rem; }
+      .case-list li { margin-bottom: 0.7rem; }
+      .case-links { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 0.5rem; }
+      .case-links .project-repo { margin: 0; font-size: 0.85rem; text-decoration: none; }
+      .band-beige .project-repo { color: var(--deep); }
+      @media (max-width: 850px) { .practice-grid.build-grid.two { grid-template-columns: 1fr; } }
+      /* Phones: each row of the results table becomes a block of label / value lines. */
+      @media (max-width: 640px) {
+        .results-table, .results-table tbody, .results-table tr, .results-table td { display: block; min-width: 0; width: 100%; }
+        .results-table thead { display: none; }
+        .results-table tr { padding: 0.6rem 0; border-bottom: 1px solid rgba(243, 240, 231, 0.18); }
+        .results-table tr:last-child { border-bottom: 0; }
+        .results-table td, .results-table td.n { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 1.1rem; border-bottom: 0; text-align: right; white-space: normal; }
+        .results-table td:first-child { min-width: 0; font-weight: 700; text-align: left; }
+        .results-table td:first-child::before { content: none; }
+        .results-table td::before { content: attr(data-label); flex-shrink: 0; color: var(--acid); font: 0.7rem/1.9 var(--mono); letter-spacing: 0.05em; text-align: left; text-transform: uppercase; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Haithams.info home">haithams<span>.info</span></a>
+        <nav aria-label="Case study sections">
+          <a href="#demo">Demo</a>
+          <a href="#results">Results</a>
+          <a href="#links">Links</a>
+        </nav>
+        <div class="header-links" aria-label="Professional links">
+          <a href="https://www.linkedin.com/in/haithamalmaamari/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/HaithamAlMaamari" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:almamarih7@gmail.com">Email</a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="case-intro" aria-labelledby="case-heading">
+          <p class="eyebrow">Case study / independent build</p>
+          <h1 id="case-heading">iSensei</h1>
+          <p class="lead">A Windows app that answers a typed question about the app you're using by pointing a second cursor at the right control and explaining it, in English or Arabic. It's for people learning desktop software, and it never clicks for them.</p>
+          <div class="signal-strip" aria-label="Project facts">
+            <div><span class="signal-label">Status</span><strong>Released, v0.1.2</strong><small>Windows 10 and 11</small></div>
+            <div><span class="signal-label">Licence</span><strong>Open source, Apache-2.0</strong><small>Users bring their own API keys</small></div>
+            <div><span class="signal-label">Built with</span><strong>Tauri, Rust, React, Python</strong><small>Windows UI Automation and OCR</small></div>
+          </div>
+        </section>
+
+        <section class="section-rule band band-green" aria-labelledby="problem-heading">
+          <p class="section-kicker">01 / The problem</p>
+          <div class="narrow">
+            <h2 id="problem-heading">Help for desktop apps doesn't show where the control is.</h2>
+            <p>Help for desktop apps usually comes as a menu path to follow, a video to pause, or someone who takes the mouse and does it for you. Chat assistants answer in text, and agents that operate the app do the work for you. Either way, you still don't know where the control is on your own screen.</p>
+            <p>iSensei points at the control on your screen, says what it does, and leaves the click to you.</p>
+          </div>
+        </section>
+
+        <section class="section-rule band band-beige" id="demo" aria-labelledby="demo-heading">
+          <p class="section-kicker">02 / Demo</p>
+          <div>
+            <h2 id="demo-heading">Demo on three Windows apps.</h2>
+            <video class="case-demo" src="media/isensei-case-demo.mp4" poster="media/isensei-case-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" data-autoplay aria-label="iSensei pointing at Sort Ascending in LibreOffice Calc, at the Rectangle tool in Paint after a question in Arabic, and at History in Windows Calculator"></video>
+            <p class="case-caption">Real use, waits sped up: LibreOffice Calc, Paint (asked in Arabic) and Windows Calculator.</p>
+          </div>
+        </section>
+
+        <section class="section-rule band band-green" aria-labelledby="how-heading">
+          <p class="section-kicker">03 / How it works</p>
+          <div>
+            <h2 id="how-heading">Two models must agree, or it says "not sure".</h2>
+            <div class="practice-grid build-grid two">
+              <article><h3><span class="num">1.</span> Read one window</h3><p>It captures only the app in front, reads its controls through UI Automation and OCR, and numbers them. Passwords and card numbers are hidden before anything leaves the PC.</p></article>
+              <article><h3><span class="num">2.</span> Pick and check</h3><p>A model from Anthropic picks a control and a model from Google checks it. The cursor moves only if both pick the same one.</p></article>
+              <article><h3><span class="num">3.</span> When it doesn't point</h3><p>If they disagree, the control isn't on screen, or the checker can't be reached, it doesn't point. A wrong point costs more than no point.</p></article>
+              <article><h3><span class="num">4.</span> No clicking for the user</h3><p>It never clicks or types. Steps that delete, send or pay get a warning.</p></article>
+            </div>
+            <p class="stack-note">Six CI checks must pass on every pull request, including a Windows installer build that installs and uninstalls the app.</p>
+          </div>
+        </section>
+
+        <section class="section-rule band band-beige" id="results" aria-labelledby="results-heading">
+          <p class="section-kicker">04 / Test results</p>
+          <div>
+            <h2 id="results-heading">564 questions in English and Arabic, 7 wrong points.</h2>
+            <p class="narrow">A test bench in the repo asks each question on a real app screen, once in English and once in Arabic. The bar, set before testing: at least 90% right and under 2% wrong per language. "Not sure" never counts as wrong.</p>
+            <div class="table-scroll">
+              <table class="results-table">
+                <thead>
+                  <tr><th>Apps</th><th class="n">Questions per language</th><th class="n">English right</th><th class="n">Arabic right</th><th class="n">Wrong, EN / AR</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="Apps">LibreOffice Calc</td><td class="n" data-label="Questions per language">213</td><td class="n" data-label="English right">96.2%</td><td class="n" data-label="Arabic right">93.0%</td><td class="n" data-label="Wrong, EN / AR">0 / 1</td></tr>
+                  <tr><td data-label="Apps">Paint, Windows Calculator, Windows Settings, LibreOffice Writer</td><td class="n" data-label="Questions per language">351</td><td class="n" data-label="English right">97.2%</td><td class="n" data-label="Arabic right">95.4%</td><td class="n" data-label="Wrong, EN / AR">2 / 4</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="narrow"><strong>Limits.</strong> One PC and screen size. Answers come from earlier runs replayed through the current rules, with changed questions asked again. Part of the four-app answer key was fixed after its first run; 42 new questions per language, keyed before running, scored 95.2% in English and 97.6% in Arabic, 1 wrong each. Arabic questions on the Windows apps ran with Windows in English.</p>
+            <a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/bench/pointing/CHANGES.md" target="_blank" rel="noopener noreferrer">Every result and wrong point, in the repo <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </section>
+
+        <section class="section-rule band band-green" aria-labelledby="pace-heading">
+          <p class="section-kicker">05 / Pace of delivery</p>
+          <div>
+            <h2 id="pace-heading">Two releases between 11 and 17 December 2026.</h2>
+            <div class="practice-grid build-grid two">
+              <article><h3>51 pull requests</h3><p>merged on GitHub from 11 to 17 December.</p></article>
+              <article><h3>2 releases</h3><p>v0.1.0 on 11 December and v0.1.2 on 17 December, each with a Windows installer, SHA-256 checksum and release notes.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-rule band band-beige" aria-labelledby="next-heading">
+          <p class="section-kicker">06 / Next</p>
+          <div>
+            <h2 id="next-heading">What I'd build next.</h2>
+            <ul class="case-list">
+              <li>Answers from a team's own how-to docs, used before the model's general knowledge (in review).</li>
+              <li>Spoken answers in English and Arabic (built, not yet merged).</li>
+              <li>Recorded lessons (a preview today: 0 wrong in 275 test cases, but under the bar on how often they point) brought up to the same 90% bar.</li>
+              <li>macOS, behind the platform boundary the Windows code already sits behind.</li>
+              <li>An API so other tools can build iSensei in.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section-rule band band-green" id="links" aria-labelledby="links-heading">
+          <p class="section-kicker">07 / Links</p>
+          <div>
+            <h2 id="links-heading">Repository and installer.</h2>
+            <div class="case-links">
+              <a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei" target="_blank" rel="noopener noreferrer">Repository on GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/releases/latest" target="_blank" rel="noopener noreferrer">Windows installer, latest release <span aria-hidden="true">&#8599;</span></a>
+              <a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div><a class="wordmark" href="/">haithams<span>.info</span></a><p>AI systems people actually use.</p></div>
+        <div class="footer-links"><a class="footer-talk" href="mailto:almamarih7@gmail.com">Let's talk <span aria-hidden="true">&#8599;</span></a><a href="https://www.linkedin.com/in/haithamalmaamari/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/HaithamAlMaamari" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:almamarih7@gmail.com">Email</a></div>
+        <span class="copyright">&copy; <span id="year"></span> Haitham Al Maamari</span>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

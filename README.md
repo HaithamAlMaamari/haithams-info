@@ -25,6 +25,8 @@ work that preserve confidential data boundaries.
 ```text
 .
 |-- index.html             # Page content and semantic structure
+|-- isensei.html           # iSensei case study page
+|-- media/                 # Demo videos and posters
 |-- styles.css             # Visual system and responsive layouts
 |-- script.js              # Pipeline interaction and current year
 |-- personal-picture.jpg   # Portfolio image
