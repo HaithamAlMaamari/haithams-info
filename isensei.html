@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="iSensei: a Windows app that points a second cursor at the control you need and explains it, in English or Arabic. Tested on 564 questions across 5 apps, each asked in English and Arabic." />
+    <meta name="description" content="iSensei: a Windows app that points a second cursor at the control you need and explains it aloud, in English or Arabic. Version 0.1.3, tested live on LibreOffice Calc and Paint." />
     <title>iSensei | Haitham Al Maamari</title>
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://haithams.info/isensei.html" />
@@ -19,7 +19,9 @@
     <style>
       /* Case study additions, built on the site's own variables and classes. */
       .case-intro { padding: 4.5rem 0 4rem; }
-      .case-intro h1 { margin: 0 0 1.25rem; font: 400 clamp(2.8rem, 5.5vw, 5.2rem)/0.95 var(--serif); letter-spacing: -0.03em; color: var(--deep); }
+      .case-title { display: flex; align-items: center; gap: 1.1rem; margin: 0 0 1.25rem; }
+      .case-title img { width: clamp(52px, 5vw, 72px); height: auto; flex-shrink: 0; }
+      .case-intro h1 { margin: 0; font: 400 clamp(2.8rem, 5.5vw, 5.2rem)/0.95 var(--serif); letter-spacing: -0.03em; color: var(--deep); }
       .case-intro .eyebrow { color: var(--muted); }
       .case-intro .lead { max-width: 720px; margin: 0 0 2rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 500; line-height: 1.5; }
       .case-intro .signal-strip { max-width: 960px; }
@@ -80,10 +82,10 @@
       <main id="top">
         <section class="case-intro" aria-labelledby="case-heading">
           <p class="eyebrow">Case study / independent build</p>
-          <h1 id="case-heading">iSensei</h1>
-          <p class="lead">A Windows app that answers a typed question about the app you're using by pointing a second cursor at the right control and explaining it, in English or Arabic. It's for people learning desktop software, and it never clicks for them.</p>
+          <div class="case-title"><img src="media/isensei-icon.svg" alt="" width="72" height="72" /><h1 id="case-heading">iSensei</h1></div>
+          <p class="lead">A Windows app that answers a typed question about the app you're using by pointing a second cursor at the right control and explaining it, on screen and aloud, in English or Arabic. It's for people learning desktop software, and it never clicks for them.</p>
           <div class="signal-strip" aria-label="Project facts">
-            <div><span class="signal-label">Status</span><strong>Released, v0.1.2</strong><small>Windows 10 and 11</small></div>
+            <div><span class="signal-label">Status</span><strong>Released, v0.1.3</strong><small>Windows 10 and 11</small></div>
             <div><span class="signal-label">Licence</span><strong>Open source, Apache-2.0</strong><small>Users bring their own API keys</small></div>
             <div><span class="signal-label">Built with</span><strong>Tauri, Rust, React, Python</strong><small>Windows UI Automation and OCR</small></div>
           </div>
@@ -103,7 +105,7 @@
           <div>
             <h2 id="demo-heading">Demo on three Windows apps.</h2>
             <video class="case-demo" src="media/isensei-case-demo.mp4" poster="media/isensei-case-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" data-autoplay aria-label="iSensei pointing at Sort Ascending in LibreOffice Calc, at the Rectangle tool in Paint after a question in Arabic, and at History in Windows Calculator"></video>
-            <p class="case-caption">Real use, waits sped up: LibreOffice Calc, Paint (asked in Arabic) and Windows Calculator.</p>
+            <p class="case-caption">Real use, waits sped up: LibreOffice Calc, Paint (asked in Arabic) and Windows Calculator. Recorded before version 0.1.3, so it shows the earlier look and no voice.</p>
           </div>
         </section>
 
@@ -115,7 +117,7 @@
               <article><h3><span class="num">1.</span> Read one window</h3><p>It captures only the app in front, reads its controls through UI Automation and OCR, and numbers them. Passwords and card numbers are hidden before anything leaves the PC.</p></article>
               <article><h3><span class="num">2.</span> Pick and check</h3><p>A model from Anthropic picks a control and a model from Google checks it. The cursor moves only if both pick the same one.</p></article>
               <article><h3><span class="num">3.</span> When it doesn't point</h3><p>If they disagree, the control isn't on screen, or the checker can't be reached, it doesn't point. A wrong point costs more than no point.</p></article>
-              <article><h3><span class="num">4.</span> No clicking for the user</h3><p>It never clicks or types. Steps that delete, send or pay get a warning.</p></article>
+              <article><h3><span class="num">4.</span> No clicking for the user</h3><p>It never clicks or types. It can read the answer aloud, and steps that delete, send or pay get a warning.</p></article>
             </div>
             <p class="stack-note">Six CI checks must pass on every pull request, including a Windows installer build that installs and uninstalls the app.</p>
           </div>
@@ -124,31 +126,34 @@
         <section class="section-rule band band-beige" id="results" aria-labelledby="results-heading">
           <p class="section-kicker">04 / Test results</p>
           <div>
-            <h2 id="results-heading">564 questions in English and Arabic, 7 wrong points.</h2>
-            <p class="narrow">A test bench in the repo asks each question on a real app screen, once in English and once in Arabic. The bar, set before testing: at least 90% right and under 2% wrong per language. "Not sure" never counts as wrong.</p>
+            <h2 id="results-heading">Results on version 0.1.3, asked live on 21 December 2026.</h2>
+            <p class="narrow">A test bench in the repo asks each question on a real app screen, in English and in Arabic. The bar, set before testing: at least 90% right and under 2% wrong per language. "Not sure" never counts as wrong.</p>
             <div class="table-scroll">
               <table class="results-table">
                 <thead>
-                  <tr><th>Apps</th><th class="n">Questions per language</th><th class="n">English right</th><th class="n">Arabic right</th><th class="n">Wrong, EN / AR</th></tr>
+                  <tr><th>Apps</th><th class="n">Questions, EN / AR</th><th class="n">English right</th><th class="n">Arabic right</th><th class="n">Wrong, EN / AR</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td data-label="Apps">LibreOffice Calc</td><td class="n" data-label="Questions per language">213</td><td class="n" data-label="English right">96.2%</td><td class="n" data-label="Arabic right">93.0%</td><td class="n" data-label="Wrong, EN / AR">0 / 1</td></tr>
-                  <tr><td data-label="Apps">Paint, Windows Calculator, Windows Settings, LibreOffice Writer</td><td class="n" data-label="Questions per language">351</td><td class="n" data-label="English right">97.2%</td><td class="n" data-label="Arabic right">95.4%</td><td class="n" data-label="Wrong, EN / AR">2 / 4</td></tr>
+                  <tr><td data-label="Apps">LibreOffice Calc, version 0.1.3</td><td class="n" data-label="Questions, EN / AR">213 / 426*</td><td class="n" data-label="English right">96.2%</td><td class="n" data-label="Arabic right">96.2%</td><td class="n" data-label="Wrong, EN / AR">0 / 1</td></tr>
+                  <tr><td data-label="Apps">Paint, version 0.1.3</td><td class="n" data-label="Questions, EN / AR">82 / 82</td><td class="n" data-label="English right">98.8%</td><td class="n" data-label="Arabic right">97.6%</td><td class="n" data-label="Wrong, EN / AR">1 / 2</td></tr>
+                  <tr><td data-label="Apps">Paint, Windows Calculator, Windows Settings, LibreOffice Writer, version 0.1.2</td><td class="n" data-label="Questions, EN / AR">351 / 351</td><td class="n" data-label="English right">97.2%</td><td class="n" data-label="Arabic right">95.4%</td><td class="n" data-label="Wrong, EN / AR">2 / 4</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="narrow"><strong>Limits.</strong> One PC and screen size. Answers come from earlier runs replayed through the current rules, with changed questions asked again. Part of the four-app answer key was fixed after its first run; 42 new questions per language, keyed before running, scored 95.2% in English and 97.6% in Arabic, 1 wrong each. Arabic questions on the Windows apps ran with Windows in English.</p>
-            <a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/bench/pointing/CHANGES.md" target="_blank" rel="noopener noreferrer">Every result and wrong point, in the repo <span aria-hidden="true">&#8599;</span></a>
+            <p class="narrow">* The 213 Arabic Calc questions were asked twice, with Calc in English and in Arabic. Calc passes the bar in both languages. The four-app bar is counted over all four apps together; only Paint was asked again for 0.1.3, so that set keeps its 0.1.2 result and is not re-proven for this version.</p>
+            <p class="narrow"><strong>Limits.</strong> One PC and screen size. Arabic questions on Paint, Calculator and Settings ran with Windows in English. The 0.1.2 run replayed earlier answers through the current rules, and part of its answer key was fixed after its first run.</p>
+            <p class="narrow"><strong>Previews.</strong> Answers from a team's own how-to pages were right 35 of 39 times in English and 24 of 26 in Arabic on questions that have a page, with 1 wrong answer in 98 questions; English is just under the bar, so it ships as a preview. Recorded lessons, also a preview, pointed wrong 0 times in 275 cases but pointed when they should only 89.8% of the time in English and 85.1% in Arabic.</p>
+            <a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/docs/releases/v0.1.3.md#test-results" target="_blank" rel="noopener noreferrer">Every 0.1.3 result and wrong point, in the release notes <span aria-hidden="true">&#8599;</span></a>
           </div>
         </section>
 
         <section class="section-rule band band-green" aria-labelledby="pace-heading">
           <p class="section-kicker">05 / Pace of delivery</p>
           <div>
-            <h2 id="pace-heading">Two releases between 11 and 17 December 2026.</h2>
+            <h2 id="pace-heading">Three releases between 11 and 21 December 2026.</h2>
             <div class="practice-grid build-grid two">
-              <article><h3>51 pull requests</h3><p>merged on GitHub from 11 to 17 December.</p></article>
-              <article><h3>2 releases</h3><p>v0.1.0 on 11 December and v0.1.2 on 17 December, each with a Windows installer, SHA-256 checksum and release notes.</p></article>
+              <article><h3>72 pull requests</h3><p>merged on GitHub from 11 to 21 December, 8 of them automated dependency updates.</p></article>
+              <article><h3>3 releases</h3><p>v0.1.0 on 11 December, v0.1.2 on 17 December and v0.1.3 on 21 December, each with a Windows installer, SHA-256 checksum and release notes.</p></article>
             </div>
           </div>
         </section>
@@ -158,9 +163,8 @@
           <div>
             <h2 id="next-heading">What I'd build next.</h2>
             <ul class="case-list">
-              <li>Answers from a team's own how-to docs, used before the model's general knowledge (in review).</li>
-              <li>Spoken answers in English and Arabic (built, not yet merged).</li>
-              <li>Recorded lessons (a preview today: 0 wrong in 275 test cases, but under the bar on how often they point) brought up to the same 90% bar.</li>
+              <li>Company docs answers and recorded lessons brought up to the same 90% bar, so they can leave preview.</li>
+              <li>Spoken questions, to go with the spoken answers.</li>
               <li>macOS, behind the platform boundary the Windows code already sits behind.</li>
               <li>An API so other tools can build iSensei in.</li>
             </ul>
