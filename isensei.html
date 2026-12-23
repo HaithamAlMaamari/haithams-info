@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="iSensei: a Windows app that points a second cursor at the control you need and explains it aloud, in English or Arabic. Version 0.1.3, tested live on LibreOffice Calc and Paint." />
+    <meta name="description" content="iSensei: a Windows app that points a second cursor at the control you need and explains it aloud, in English or Arabic. Version 0.1.4 adds step-by-step guides as a preview." />
     <title>iSensei | Haitham Al Maamari</title>
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://haithams.info/isensei.html" />
@@ -84,8 +84,10 @@
           <p class="eyebrow">Case study / independent build</p>
           <div class="case-title"><img src="media/isensei-icon.svg" alt="" width="72" height="72" /><h1 id="case-heading">iSensei</h1></div>
           <p class="lead">A Windows app that answers a typed question about the app you're using by pointing a second cursor at the right control and explaining it, on screen and aloud, in English or Arabic. It's for people learning desktop software, and it never clicks for them.</p>
+          <!-- Release facts: update the version in the strip and the results, pace and next sections for each release. -->
+          <p class="narrow">Since version 0.1.4 it can also lead you through a whole task: ask once, and it points at each next control after you press the last one. This is a preview and off by default.</p>
           <div class="signal-strip" aria-label="Project facts">
-            <div><span class="signal-label">Status</span><strong>Released, v0.1.3</strong><small>Windows 10 and 11</small></div>
+            <div><span class="signal-label">Status</span><strong>Released, v0.1.4</strong><small>Windows 10 and 11</small></div>
             <div><span class="signal-label">Licence</span><strong>Open source, Apache-2.0</strong><small>Users bring their own API keys</small></div>
             <div><span class="signal-label">Built with</span><strong>Tauri, Rust, React, Python</strong><small>Windows UI Automation and OCR</small></div>
           </div>
@@ -105,7 +107,7 @@
           <div>
             <h2 id="demo-heading">Demo on three Windows apps.</h2>
             <video class="case-demo" src="media/isensei-case-demo.mp4" poster="media/isensei-case-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" data-autoplay aria-label="iSensei pointing at Sort Ascending in LibreOffice Calc, at the Rectangle tool in Paint after a question in Arabic, and at History in Windows Calculator"></video>
-            <p class="case-caption">Real use, waits sped up: LibreOffice Calc, Paint (asked in Arabic) and Windows Calculator. Recorded before version 0.1.3, so it shows the earlier look and no voice.</p>
+            <p class="case-caption">Real use, waits sped up: LibreOffice Calc, Paint (asked in Arabic) and Windows Calculator. Recorded before version 0.1.3, so it shows the earlier look, no voice and no step-by-step guides.</p>
           </div>
         </section>
 
@@ -126,7 +128,7 @@
         <section class="section-rule band band-beige" id="results" aria-labelledby="results-heading">
           <p class="section-kicker">04 / Test results</p>
           <div>
-            <h2 id="results-heading">Results on version 0.1.3, asked live on 21 December 2026.</h2>
+            <h2 id="results-heading">Pointing results, from the 0.1.2 and 0.1.3 tests.</h2>
             <p class="narrow">A test bench in the repo asks each question on a real app screen, in English and in Arabic. The bar, set before testing: at least 90% right and under 2% wrong per language. "Not sure" never counts as wrong.</p>
             <div class="table-scroll">
               <table class="results-table">
@@ -141,19 +143,25 @@
               </table>
             </div>
             <p class="narrow">* The 213 Arabic Calc questions were asked twice, with Calc in English and in Arabic. Calc passes the bar in both languages. The four-app bar is counted over all four apps together; only Paint was asked again for 0.1.3, so that set keeps its 0.1.2 result and is not re-proven for this version.</p>
+            <p class="narrow"><strong>Checked again for 0.1.4.</strong> 100 questions on screens that 0.1.4 reads differently were asked again: 95 right, 1 wrong, 4 not sure. The full test was not repeated.</p>
             <p class="narrow"><strong>Limits.</strong> One PC and screen size. Arabic questions on Paint, Calculator and Settings ran with Windows in English. The 0.1.2 run replayed earlier answers through the current rules, and part of its answer key was fixed after its first run.</p>
-            <p class="narrow"><strong>Previews.</strong> Answers from a team's own how-to pages were right 35 of 39 times in English and 24 of 26 in Arabic on questions that have a page, with 1 wrong answer in 98 questions; English is just under the bar, so it ships as a preview. Recorded lessons, also a preview (measured before 0.1.3), pointed wrong 0 times in 275 cases but pointed when they should only 89.8% of the time in English and 85.1% in Arabic.</p>
-            <a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/docs/releases/v0.1.3.md#test-results" target="_blank" rel="noopener noreferrer">Every 0.1.3 result and wrong point, in the release notes <span aria-hidden="true">&#8599;</span></a>
+            <p class="narrow"><strong>Previews.</strong> These ship marked as previews and don't claim the bar yet.</p>
+            <ul class="case-list">
+              <li>Step-by-step guides (0.1.4, on saved screens): right 247 of 256 times in English and 246 of 256 in Arabic, with 2 and 3 wrong. When the goal names no menu or button they miss the bar: 34 of 38 and 33 of 38.</li>
+              <li>Answers from a team's own how-to pages (0.1.3): right 35 of 39 times in English and 24 of 26 in Arabic, 1 wrong in 98 questions.</li>
+              <li>Recorded lessons (measured before 0.1.3): 0 wrong in 275 cases, but they pointed when they should only 89.8% of the time in English and 85.1% in Arabic.</li>
+            </ul>
+            <div class="case-links" style="margin-top:1.5rem"><a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/docs/releases/v0.1.4.md#test-results" target="_blank" rel="noopener noreferrer">0.1.4 results <span aria-hidden="true">&#8599;</span></a><a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/docs/releases/v0.1.3.md#test-results" target="_blank" rel="noopener noreferrer">0.1.3 results and wrong points <span aria-hidden="true">&#8599;</span></a></div>
           </div>
         </section>
 
         <section class="section-rule band band-green" aria-labelledby="pace-heading">
           <p class="section-kicker">05 / Pace of delivery</p>
           <div>
-            <h2 id="pace-heading">Three releases between 11 and 21 December 2026.</h2>
+            <h2 id="pace-heading">Four releases between 11 and 23 December 2026.</h2>
             <div class="practice-grid build-grid two">
-              <article><h3>72 pull requests</h3><p>merged on GitHub from 11 to 21 December, 8 of them automated dependency updates.</p></article>
-              <article><h3>3 releases</h3><p>v0.1.0 on 11 December, v0.1.2 on 17 December and v0.1.3 on 21 December, each with a Windows installer, SHA-256 checksum and release notes.</p></article>
+              <article><h3>97 pull requests</h3><p>merged on GitHub from 11 to 23 December, 8 of them automated dependency updates.</p></article>
+              <article><h3>4 releases</h3><p>v0.1.0 on 11 December, v0.1.2 on 17 December, v0.1.3 on 21 December and v0.1.4 on 23 December, each with a Windows installer, SHA-256 checksum and release notes.</p></article>
             </div>
           </div>
         </section>
@@ -163,8 +171,7 @@
           <div>
             <h2 id="next-heading">What I'd build next.</h2>
             <ul class="case-list">
-              <li>Company docs answers and recorded lessons brought up to the same 90% bar, so they can leave preview.</li>
-              <li>Spoken questions, to go with the spoken answers.</li>
+              <li>Step-by-step guides, company docs answers and recorded lessons brought up to the same 90% bar, so they can leave preview.</li>
               <li>macOS, behind the platform boundary the Windows code already sits behind.</li>
               <li>An API so other tools can build iSensei in.</li>
             </ul>
