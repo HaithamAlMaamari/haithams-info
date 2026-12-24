@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="iSensei: a Windows app that points a second cursor at the control you need and explains it aloud, in English or Arabic. Version 0.1.4 adds step-by-step guides as a preview." />
+    <meta name="description" content="iSensei: a Windows app that points a second cursor at the control you need and explains it aloud, in English or Arabic. Version 0.1.5, tested in English and Arabic on LibreOffice Calc and Writer, Paint, Windows Calculator and Settings." />
     <title>iSensei | Haitham Al Maamari</title>
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://haithams.info/isensei.html" />
@@ -85,9 +85,9 @@
           <div class="case-title"><img src="media/isensei-icon.svg" alt="" width="72" height="72" /><h1 id="case-heading">iSensei</h1></div>
           <p class="lead">A Windows app that answers a typed question about the app you're using by pointing a second cursor at the right control and explaining it, on screen and aloud, in English or Arabic. It's for people learning desktop software, and it never clicks for them.</p>
           <!-- Release facts: update the version in the strip and the results, pace and next sections for each release. -->
-          <p class="narrow">Since version 0.1.4 it can also lead you through a whole task: ask once, and it points at each next control after you press the last one. This is a preview and off by default.</p>
+          <p class="narrow">Since version 0.1.4 it can also lead you through a whole task: ask once, and it points at each next control after you press the last one. This is a preview and off by default. Version 0.1.5 gives a first answer about 1 to 1.5 seconds sooner than before, in the middle of our tests, measured on different days.</p>
           <div class="signal-strip" aria-label="Project facts">
-            <div><span class="signal-label">Status</span><strong>Released, v0.1.4</strong><small>Windows 10 and 11</small></div>
+            <div><span class="signal-label">Status</span><strong>Released, v0.1.5</strong><small>Windows 10 and 11</small></div>
             <div><span class="signal-label">Licence</span><strong>Open source, Apache-2.0</strong><small>Users bring their own API keys</small></div>
             <div><span class="signal-label">Built with</span><strong>Tauri, Rust, React, Python</strong><small>Windows UI Automation and OCR</small></div>
           </div>
@@ -128,40 +128,42 @@
         <section class="section-rule band band-beige" id="results" aria-labelledby="results-heading">
           <p class="section-kicker">04 / Test results</p>
           <div>
-            <h2 id="results-heading">Pointing results, from the 0.1.2 and 0.1.3 tests.</h2>
-            <p class="narrow">A test bench in the repo asks each question on a real app screen, in English and in Arabic. The bar, set before testing: at least 90% right and under 2% wrong per language. "Not sure" never counts as wrong.</p>
+            <h2 id="results-heading">Results on version 0.1.5, asked on saved screens on 24 December 2026.</h2><!-- FIGURES: replace this section for each release from README.md and the release notes. -->
+            <p class="narrow">A test bench in the repo asks each question on a saved screen of a real app, in English and in Arabic. The bar, set before testing: at least 90% right and under 2% wrong per language, counted for Calc alone and for the other four apps together. "Not sure" never counts as wrong.</p>
             <div class="table-scroll">
               <table class="results-table">
                 <thead>
                   <tr><th>Apps</th><th class="n">Questions, EN / AR</th><th class="n">English right</th><th class="n">Arabic right</th><th class="n">Wrong, EN / AR</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td data-label="Apps">LibreOffice Calc, version 0.1.3</td><td class="n" data-label="Questions, EN / AR">213 / 426*</td><td class="n" data-label="English right">96.2%</td><td class="n" data-label="Arabic right">96.2%</td><td class="n" data-label="Wrong, EN / AR">0 / 1</td></tr>
-                  <tr><td data-label="Apps">Paint, version 0.1.3</td><td class="n" data-label="Questions, EN / AR">82 / 82</td><td class="n" data-label="English right">98.8%</td><td class="n" data-label="Arabic right">97.6%</td><td class="n" data-label="Wrong, EN / AR">1 / 2</td></tr>
-                  <tr><td data-label="Apps">Paint, Windows Calculator, Windows Settings, LibreOffice Writer, version 0.1.2</td><td class="n" data-label="Questions, EN / AR">351 / 351</td><td class="n" data-label="English right">97.2%</td><td class="n" data-label="Arabic right">95.4%</td><td class="n" data-label="Wrong, EN / AR">2 / 4</td></tr>
+                  <tr><td data-label="Apps">LibreOffice Calc</td><td class="n" data-label="Questions, EN / AR">213 / 422</td><td class="n" data-label="English right">97.2%</td><td class="n" data-label="Arabic right">96.0%</td><td class="n" data-label="Wrong, EN / AR">0 / 1</td></tr>
+                  <tr><td data-label="Apps">Paint</td><td class="n" data-label="Questions, EN / AR">82 / 82</td><td class="n" data-label="English right">98.8%</td><td class="n" data-label="Arabic right">98.8%</td><td class="n" data-label="Wrong, EN / AR">1 / 1</td></tr>
+                  <tr><td data-label="Apps">Windows Calculator</td><td class="n" data-label="Questions, EN / AR">87 / 87</td><td class="n" data-label="English right">97.7%</td><td class="n" data-label="Arabic right">97.7%</td><td class="n" data-label="Wrong, EN / AR">1 / 2</td></tr>
+                  <tr><td data-label="Apps">Windows Settings</td><td class="n" data-label="Questions, EN / AR">83 / 83</td><td class="n" data-label="English right">96.4%</td><td class="n" data-label="Arabic right">90.4%</td><td class="n" data-label="Wrong, EN / AR">0 / 1</td></tr>
+                  <tr><td data-label="Apps">LibreOffice Writer</td><td class="n" data-label="Questions, EN / AR">99 / 99</td><td class="n" data-label="English right">97.0%</td><td class="n" data-label="Arabic right">97.0%</td><td class="n" data-label="Wrong, EN / AR">1 / 0</td></tr>
+                  <tr><td data-label="Apps"><strong>The last four apps together</strong></td><td class="n" data-label="Questions, EN / AR"><strong>351 / 351</strong></td><td class="n" data-label="English right"><strong>97.4%</strong></td><td class="n" data-label="Arabic right"><strong>96.0%</strong></td><td class="n" data-label="Wrong, EN / AR"><strong>3 / 4</strong></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="narrow">* The 213 Arabic Calc questions were asked twice, with Calc in English and in Arabic. Calc passes the bar in both languages. The four-app bar is counted over all four apps together; only Paint was asked again for 0.1.3, so that set keeps its 0.1.2 result and is not re-proven for this version.</p>
-            <p class="narrow"><strong>Checked again for 0.1.4.</strong> 100 questions on screens that 0.1.4 reads differently were asked again: 95 right, 1 wrong, 4 not sure. The full test was not repeated.</p>
-            <p class="narrow"><strong>Limits.</strong> One PC and screen size. Arabic questions on Paint, Calculator and Settings ran with Windows in English. The 0.1.2 run replayed earlier answers through the current rules, and part of its answer key was fixed after its first run.</p>
-            <p class="narrow"><strong>Previews.</strong> These ship marked as previews and don't claim the bar yet.</p>
+            <p class="narrow">Calc and the four apps together both meet the bar. "Under 2% wrong" is what was measured, not proof: with 3 and 4 wrong of 351, the true rate could be up to 2.5% in English and 2.9% in Arabic.</p>
+            <p class="narrow"><strong>Limits.</strong> One PC and screen size. The screens were saved on 11 and 16 December, the questions were used in earlier tests, and part of the answer key was corrected in December, before this test. Arabic questions were asked on Calc in English and in Arabic, on Writer in Arabic, and on the three Windows apps in English. Four Arabic questions on Calc's Delete Sheet window were left out, because its saved screen is faulty.</p>
+            <p class="narrow"><strong>Previews.</strong> These ship marked as previews.</p>
             <ul class="case-list">
-              <li>Step-by-step guides (0.1.4, on saved screens): right 247 of 256 times in English and 246 of 256 in Arabic, with 2 and 3 wrong. When the goal names no menu or button they miss the bar: 34 of 38 and 33 of 38.</li>
-              <li>Answers from a team's own how-to pages (0.1.3): right 35 of 39 times in English and 24 of 26 in Arabic, 1 wrong in 98 questions.</li>
-              <li>Recorded lessons (measured before 0.1.3): 0 wrong in 275 cases, but they pointed when they should only 89.8% of the time in English and 85.1% in Arabic.</li>
+              <li>Step-by-step guides (0.1.5, saved screens): right 450 of 467 times in English and 442 of 467 in Arabic, with 2 and 5 wrong; 95 of 111 guides in English and 90 of 111 in Arabic ran to the end without a stop. Guides work best when you name the menu or the button: Arabic goals that name no menu had 4 wrong of 147 (2.7%), above our limit on their own. In live runs on a Windows PC, 11 of 11 guides finished, with 36 of 36 points right.</li>
+              <li>Answers from a team's own how-to pages (0.1.5): right 36 of 39 times in English with 0 wrong, and 23 of 26 in Arabic with 1 wrong. All 33 questions without a fitting page got no docs answer.</li>
+              <li>Recorded lessons (tested on 17 December 2026): 0 wrong in 275 cases, but they pointed when they should only 89.8% of the time in English and 85.1% in Arabic.</li>
             </ul>
-            <div class="case-links" style="margin-top:1.5rem"><a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/docs/releases/v0.1.4.md#test-results" target="_blank" rel="noopener noreferrer">0.1.4 results <span aria-hidden="true">&#8599;</span></a><a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/docs/releases/v0.1.3.md#test-results" target="_blank" rel="noopener noreferrer">0.1.3 results and wrong points <span aria-hidden="true">&#8599;</span></a></div>
+            <div class="case-links" style="margin-top:1.5rem"><a class="project-repo" href="https://github.com/HaithamAlMaamari/iSensei/blob/main/docs/releases/v0.1.5.md#test-results" target="_blank" rel="noopener noreferrer">All 0.1.5 results and wrong points <span aria-hidden="true">&#8599;</span></a></div>
           </div>
         </section>
 
         <section class="section-rule band band-green" aria-labelledby="pace-heading">
           <p class="section-kicker">05 / Pace of delivery</p>
           <div>
-            <h2 id="pace-heading">Four releases between 11 and 23 December 2026.</h2>
+            <h2 id="pace-heading">Five releases between 11 and 24 December 2026.</h2>
             <div class="practice-grid build-grid two">
-              <article><h3>97 pull requests</h3><p>merged on GitHub from 11 to 23 December, 8 of them automated dependency updates.</p></article>
-              <article><h3>4 releases</h3><p>v0.1.0 on 11 December, v0.1.2 on 17 December, v0.1.3 on 21 December and v0.1.4 on 23 December, each with a Windows installer, SHA-256 checksum and release notes.</p></article>
+              <article><h3>106 pull requests</h3><p>merged on GitHub from 11 to 24 December, 8 of them automated dependency updates.</p></article>
+              <article><h3>5 releases</h3><p>v0.1.0 on 11 December, v0.1.2 on 17 December, v0.1.3 on 21 December, v0.1.4 on 23 December and v0.1.5 on 24 December, each with a Windows installer, SHA-256 checksum and release notes.</p></article>
             </div>
           </div>
         </section>
